@@ -8,6 +8,8 @@ import Food from "./pages/Food";
 import Travel from "./pages/Travel";
 import Article from "./components/Article";
 import Bookmarks from "./Bookmarks";
+import Atelier from "./atelier/Atelier";
+import CreativePlayground from "./playground/CreativePlayground";
 
 const categories = [
   {
@@ -178,12 +180,18 @@ function App() {
     }
   };
 
-  // CATEGORY PAGES
+  // EXISTING CATEGORY PAGES
   if (activePage === "fashion") return <Fashion />;
   if (activePage === "lifestyle") return <Lifestyle />;
   if (activePage === "food") return <Food />;
   if (activePage === "travel") return <Travel />;
   if (activePage === "bookmarks") return <Bookmarks />;
+
+  // EXISTING CREATIVE PORTFOLIO
+  if (activePage === "atelier") return <Atelier />;
+
+  // NEW INTERACTIVE CREATIVE PLAYGROUND
+  if (activePage === "playground") return <CreativePlayground />;
 
   // ARTICLE READING PAGE
   if (selectedStory) {
@@ -201,7 +209,11 @@ function App() {
       {/* NAVIGATION */}
 
       <nav className="navbar">
-        <a href="#home" className="logo">
+        <a
+          href="#home"
+          className="logo"
+          onClick={() => setActivePage("home")}
+        >
           HOUSE OF R<span>.</span>
         </a>
 
@@ -228,6 +240,14 @@ function App() {
 
           <button onClick={() => setActivePage("bookmarks")}>
             BOOKMARKS
+          </button>
+
+          <button onClick={() => setActivePage("atelier")}>
+            THE R. ATELIER
+          </button>
+
+          <button onClick={() => setActivePage("playground")}>
+            CREATIVE PLAYGROUND
           </button>
 
           <button
@@ -560,10 +580,11 @@ function App() {
               Choose collaboration category
             </option>
             <option value="Fashion">Fashion</option>
-            <option value="Beauty">Beauty</option>
-            <option value="Lifestyle">Lifestyle</option>
-            <option value="Food">Food</option>
-            <option value="Travel">Travel</option>
+            <option value="Beauty & Skincare">Beauty & Skincare</option>
+            <option value="Lifestyle & Accessories">Lifestyle & Accessories</option>
+            <option value="Food & Cafes">Food & Cafes</option>
+            <option value="Travel & Hotels">Travel & Hotels</option>
+            <option value="Jewellery">Jewellery</option>
             <option value="Brand Partnership">
               Brand Partnership
             </option>
