@@ -1,0 +1,4293 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+:root {
+  --cream: #f8f5ef;
+  --white: #fffefa;
+  --brown: #806b5e;
+  --dark: #302b27;
+  --muted: #898078;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.navbar {
+  min-height: 85px;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: var(--white);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.logo span {
+  color: #b58c75;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.nav-links a,
+.nav-instagram {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 600;
+}
+
+.nav-links a:hover,
+.nav-instagram:hover {
+  color: #b58c75;
+}
+
+.hero {
+  min-height: 610px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(31,27,24,.64), rgba(31,27,24,.05)),
+    url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1800')
+    center 42% / cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  color: white;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--brown);
+  margin-bottom: 20px;
+}
+
+.hero .eyebrow {
+  color: #f0dfcf;
+}
+
+.hero h1,
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: 1.12;
+}
+
+h1 i,
+h2 i {
+  font-weight: 400;
+}
+
+.hero-description {
+  max-width: 440px;
+  line-height: 1.9;
+  font-size: 14px;
+  margin: 22px 0 30px;
+}
+
+.main-button {
+  display: inline-block;
+  background: var(--dark);
+  color: white;
+  padding: 17px 25px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.main-button:hover {
+  background: var(--brown);
+  transform: translateY(-3px);
+}
+
+.hero-number {
+  position: absolute;
+  bottom: 30px;
+  right: 7%;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.intro {
+  padding: 100px 20px;
+  text-align: center;
+  max-width: 760px;
+  margin: auto;
+}
+
+.intro h2 {
+  font-size: clamp(34px, 5vw, 50px);
+  line-height: 1.3;
+}
+
+.intro > p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 570px;
+  margin: 22px auto;
+  font-size: 14px;
+}
+
+.section {
+  padding: 70px 7%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+  gap: 20px;
+}
+
+.section-heading h2,
+.collab h2,
+.instagram-section h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.section-heading > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category-card {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.category-card img,
+.story-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.category-card:hover img,
+.story-card:hover img {
+  transform: scale(1.06);
+}
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+}
+
+.category-overlay p {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.category-overlay h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.category-overlay span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+.stories {
+  background: var(--white);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.story-card img {
+  height: 330px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.story-category {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--brown);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.story-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.story-card .text-link {
+  margin-top: 18px;
+}
+
+.instagram-section {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.instagram-section h2 {
+  margin-bottom: 15px;
+}
+
+.instagram-section > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.collab {
+  background: #e9e0d6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+}
+
+.collab > div {
+  max-width: 650px;
+}
+
+.collab p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.collab .main-button {
+  white-space: nowrap;
+}
+
+.footer {
+  padding: 45px 7%;
+  background: var(--dark);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer p,
+.footer > a:last-child {
+  font-size: 10px;
+  color: #d1c5b9;
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-card {
+    height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 20px;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 5px;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 550px;
+    padding: 50px 25px;
+  }
+
+  .section {
+    padding: 55px 20px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 12px;
+  }
+
+  .category-grid {
+    gap: 10px;
+  }
+
+  .category-card {
+    height: 260px;
+  }
+
+  .category-overlay {
+    padding: 14px;
+  }
+
+  .category-overlay h3 {
+    font-size: 21px;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .story-card img {
+    height: 300px;
+  }
+
+  .collab {
+    display: block;
+  }
+
+  .collab .main-button {
+    margin-top: 25px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =================================
+   HOUSE OF R - PINTEREST FASHION
+================================= */
+
+.pinterest-page {
+  background: #faf8f4;
+  min-height: 100vh;
+  color: #302b26;
+  padding: 0 5%;
+  font-family: Arial, sans-serif;
+}
+
+.pinterest-header {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e9e2d9;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.back-home {
+  text-decoration: none;
+  color: #302b26;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.pinterest-intro {
+  text-align: center;
+  padding: 85px 15px 45px;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: #9b806b;
+}
+
+.pinterest-intro h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.pinterest-intro h1 i {
+  font-weight: 400;
+}
+
+.pinterest-intro > p:last-child {
+  color: #8b8178;
+  font-size: 14px;
+}
+
+.fashion-search {
+  max-width: 650px;
+  margin: 20px auto 30px;
+}
+
+.fashion-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 25px;
+  border: 1px solid #e6ded4;
+  border-radius: 30px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.fashion-search input:focus {
+  border-color: #9b806b;
+}
+
+.fashion-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 45px;
+}
+
+.fashion-filters button {
+  padding: 11px 22px;
+  border: 1px solid #ded5ca;
+  border-radius: 25px;
+  background: transparent;
+  color: #554b42;
+  cursor: pointer;
+}
+
+.fashion-filters button.active,
+.fashion-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.pinterest-grid {
+  columns: 4 220px;
+  column-gap: 22px;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.pinterest-card {
+  break-inside: avoid;
+  margin-bottom: 32px;
+}
+
+.pin-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.pin-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.pinterest-card:hover .pin-image img {
+  transform: scale(1.04);
+}
+
+.save-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 17px;
+  background: white;
+  color: #302b26;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.pinterest-card:hover .save-button {
+  opacity: 1;
+}
+
+.pinterest-card > p {
+  color: #9b806b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 14px;
+  text-transform: uppercase;
+}
+
+.pinterest-card h3 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  margin-top: 7px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 50px;
+}
+
+.pinterest-footer {
+  text-align: center;
+  padding: 65px 10px 35px;
+  color: #8b8178;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  .pinterest-page {
+    padding: 0 4%;
+  }
+
+  .pinterest-grid {
+    columns: 2;
+    column-gap: 12px;
+  }
+
+  .pinterest-intro {
+    padding-top: 55px;
+  }
+
+  .save-button {
+    opacity: 1;
+  }
+}
+
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-links button:hover {
+  color: #b58c75;
+}
+
+
+
+/* HOUSE OF R - FOOD MAGAZINE */
+
+.food-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.food-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.food-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.food-nav > a:last-child,
+.food-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  color: #302b26;
+}
+
+.food-hero {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(30,25,20,.65), rgba(30,25,20,.05)),
+    url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1800')
+    center / cover;
+}
+
+.food-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 80px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 22px 0;
+}
+
+.food-hero p:last-child {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.food-label {
+  color: #a58770;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+}
+
+.food-intro {
+  max-width: 760px;
+  margin: auto;
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.food-intro h2,
+.food-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.food-intro > p:last-child {
+  color: #898078;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.food-stories {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.food-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.food-heading > p {
+  color: #898078;
+  font-size: 12px;
+}
+
+.food-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 40px;
+}
+
+.food-filters button {
+  border: 1px solid #ded5ca;
+  background: transparent;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.food-filters button.active,
+.food-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 45px 28px;
+}
+
+.food-card {
+  cursor: pointer;
+}
+
+.food-image {
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.food-card:hover .food-image img {
+  transform: scale(1.05);
+}
+
+.food-image span {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.food-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.food-card-description {
+  color: #898078;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.food-read-link,
+.food-back-button {
+  margin-top: 18px;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.food-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.food-footer p,
+.food-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.food-article {
+  max-width: 1050px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.food-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.food-article-content {
+  max-width: 720px;
+  margin: 55px auto;
+}
+
+.food-article-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.food-description,
+.food-body {
+  color: #898078;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.food-read-time {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #a58770;
+}
+
+.food-divider {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+.food-body {
+  color: #554b42;
+}
+
+@media (max-width: 650px) {
+  .food-nav {
+    padding: 20px;
+  }
+
+  .food-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .food-intro {
+    padding: 65px 22px;
+  }
+
+  .food-stories {
+    padding: 55px 20px;
+  }
+
+  .food-heading {
+    display: block;
+  }
+
+  .food-heading > p {
+    margin-top: 12px;
+  }
+
+  .food-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .food-image {
+    height: 280px;
+  }
+
+  .food-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - FASHION MAGAZINE */
+
+.fashion-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.fashion-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.fashion-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.fashion-nav > a:last-child,
+.fashion-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.fashion-hero {
+  min-height: 540px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(25,22,20,.55), rgba(25,22,20,.05)),
+    url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800')
+    center 35% / cover;
+}
+
+.fashion-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.fashion-intro {
+  text-align: center;
+  padding: 90px 20px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.fashion-intro h2,
+.fashion-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-intro > p:last-child {
+  color: #898078;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.fashion-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.fashion-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.fashion-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.fashion-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.fashion-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.fashion-filters button.active,
+.fashion-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.fashion-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.fashion-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.fashion-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.fashion-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.fashion-card:hover .fashion-image img {
+  transform: scale(1.05);
+}
+
+.fashion-image span {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.fashion-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.fashion-card > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.fashion-card > button,
+.fashion-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.fashion-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.fashion-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.fashion-footer p,
+.fashion-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.fashion-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.fashion-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.fashion-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.fashion-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-article > div > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.fashion-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .fashion-nav {
+    padding: 20px;
+  }
+
+  .fashion-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .fashion-intro {
+    padding: 60px 20px;
+  }
+
+  .fashion-collection {
+    padding: 55px 20px;
+  }
+
+  .fashion-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .fashion-image {
+    height: 240px;
+  }
+
+  .fashion-card h3 {
+    font-size: 19px;
+  }
+
+  .fashion-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - FASHION MAGAZINE */
+
+.fashion-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.fashion-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.fashion-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.fashion-nav > a:last-child,
+.fashion-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.fashion-hero {
+  min-height: 540px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(25,22,20,.55), rgba(25,22,20,.05)),
+    url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800')
+    center 35% / cover;
+}
+
+.fashion-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.fashion-intro {
+  text-align: center;
+  padding: 90px 20px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.fashion-intro h2,
+.fashion-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-intro > p:last-child {
+  color: #898078;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.fashion-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.fashion-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.fashion-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.fashion-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.fashion-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.fashion-filters button.active,
+.fashion-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.fashion-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.fashion-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.fashion-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.fashion-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.fashion-card:hover .fashion-image img {
+  transform: scale(1.05);
+}
+
+.fashion-image span {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.fashion-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.fashion-card > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.fashion-card > button,
+.fashion-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.fashion-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.fashion-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.fashion-footer p,
+.fashion-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.fashion-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.fashion-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.fashion-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.fashion-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-article > div > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.fashion-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .fashion-nav {
+    padding: 20px;
+  }
+
+  .fashion-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .fashion-intro {
+    padding: 60px 20px;
+  }
+
+  .fashion-collection {
+    padding: 55px 20px;
+  }
+
+  .fashion-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .fashion-image {
+    height: 240px;
+  }
+
+  .fashion-card h3 {
+    font-size: 19px;
+  }
+
+  .fashion-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - FASHION MAGAZINE */
+
+.fashion-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.fashion-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.fashion-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.fashion-nav > a:last-child,
+.fashion-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.fashion-hero {
+  min-height: 540px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(25,22,20,.55), rgba(25,22,20,.05)),
+    url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800')
+    center 35% / cover;
+}
+
+.fashion-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.fashion-intro {
+  text-align: center;
+  padding: 90px 20px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.fashion-intro h2,
+.fashion-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-intro > p:last-child {
+  color: #898078;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.fashion-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.fashion-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.fashion-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.fashion-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.fashion-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.fashion-filters button.active,
+.fashion-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.fashion-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.fashion-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.fashion-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.fashion-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.fashion-card:hover .fashion-image img {
+  transform: scale(1.05);
+}
+
+.fashion-image span {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.fashion-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.fashion-card > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.fashion-card > button,
+.fashion-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.fashion-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.fashion-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.fashion-footer p,
+.fashion-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.fashion-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.fashion-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.fashion-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.fashion-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-article > div > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.fashion-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .fashion-nav {
+    padding: 20px;
+  }
+
+  .fashion-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .fashion-intro {
+    padding: 60px 20px;
+  }
+
+  .fashion-collection {
+    padding: 55px 20px;
+  }
+
+  .fashion-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .fashion-image {
+    height: 240px;
+  }
+
+  .fashion-card h3 {
+    font-size: 19px;
+  }
+
+  .fashion-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - FASHION MAGAZINE */
+
+.fashion-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.fashion-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.fashion-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.fashion-nav > a:last-child,
+.fashion-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.fashion-hero {
+  min-height: 540px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(25,22,20,.55), rgba(25,22,20,.05)),
+    url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1800')
+    center 35% / cover;
+}
+
+.fashion-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.fashion-intro {
+  text-align: center;
+  padding: 90px 20px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.fashion-intro h2,
+.fashion-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-intro > p:last-child {
+  color: #898078;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.fashion-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.fashion-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.fashion-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.fashion-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.fashion-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.fashion-filters button.active,
+.fashion-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.fashion-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.fashion-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.fashion-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.fashion-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.fashion-card:hover .fashion-image img {
+  transform: scale(1.05);
+}
+
+.fashion-image span {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.fashion-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.fashion-card > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.fashion-card > button,
+.fashion-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.fashion-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.fashion-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.fashion-footer p,
+.fashion-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.fashion-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.fashion-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.fashion-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.fashion-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.fashion-article > div > p:not(.fashion-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.fashion-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .fashion-nav {
+    padding: 20px;
+  }
+
+  .fashion-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .fashion-intro {
+    padding: 60px 20px;
+  }
+
+  .fashion-collection {
+    padding: 55px 20px;
+  }
+
+  .fashion-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .fashion-image {
+    height: 240px;
+  }
+
+  .fashion-card h3 {
+    font-size: 19px;
+  }
+
+  .fashion-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* HOUSE OF R - LIFESTYLE MAGAZINE */
+
+.lifestyle-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.lifestyle-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.lifestyle-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.lifestyle-nav > a:last-child,
+.lifestyle-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.lifestyle-hero {
+  min-height: 530px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(35,30,26,.55), rgba(35,30,26,.05)),
+    url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1800')
+    center / cover;
+}
+
+.lifestyle-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.lifestyle-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.lifestyle-intro {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.lifestyle-intro h2,
+.lifestyle-collection h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.lifestyle-intro > p:last-child {
+  color: #898078;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.lifestyle-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.lifestyle-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.lifestyle-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.lifestyle-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.lifestyle-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.lifestyle-filters button.active,
+.lifestyle-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.lifestyle-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.lifestyle-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.lifestyle-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.lifestyle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.lifestyle-card:hover .lifestyle-image img {
+  transform: scale(1.05);
+}
+
+.lifestyle-image span {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.lifestyle-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.lifestyle-card > p:not(.lifestyle-label) {
+  font-size: 12px;
+  color: #898078;
+  line-height: 1.8;
+}
+
+.lifestyle-card > button,
+.lifestyle-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.lifestyle-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.lifestyle-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.lifestyle-footer p,
+.lifestyle-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.lifestyle-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.lifestyle-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.lifestyle-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.lifestyle-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.lifestyle-article > div > p:not(.lifestyle-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.lifestyle-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .lifestyle-nav {
+    padding: 20px;
+  }
+
+  .lifestyle-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .lifestyle-collection {
+    padding: 55px 20px;
+  }
+
+  .lifestyle-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .lifestyle-image {
+    height: 240px;
+  }
+
+  .lifestyle-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - LIFESTYLE MAGAZINE */
+
+.lifestyle-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.lifestyle-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.lifestyle-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.lifestyle-nav > a:last-child,
+.lifestyle-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.lifestyle-hero {
+  min-height: 530px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(35,30,26,.55), rgba(35,30,26,.05)),
+    url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1800')
+    center / cover;
+}
+
+.lifestyle-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.lifestyle-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.lifestyle-intro {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.lifestyle-intro h2,
+.lifestyle-collection h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.lifestyle-intro > p:last-child {
+  color: #898078;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.lifestyle-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.lifestyle-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.lifestyle-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.lifestyle-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.lifestyle-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.lifestyle-filters button.active,
+.lifestyle-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.lifestyle-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.lifestyle-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.lifestyle-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.lifestyle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.lifestyle-card:hover .lifestyle-image img {
+  transform: scale(1.05);
+}
+
+.lifestyle-image span {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.lifestyle-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.lifestyle-card > p:not(.lifestyle-label) {
+  font-size: 12px;
+  color: #898078;
+  line-height: 1.8;
+}
+
+.lifestyle-card > button,
+.lifestyle-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.lifestyle-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.lifestyle-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.lifestyle-footer p,
+.lifestyle-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.lifestyle-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.lifestyle-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.lifestyle-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.lifestyle-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.lifestyle-article > div > p:not(.lifestyle-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.lifestyle-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .lifestyle-nav {
+    padding: 20px;
+  }
+
+  .lifestyle-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .lifestyle-collection {
+    padding: 55px 20px;
+  }
+
+  .lifestyle-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .lifestyle-image {
+    height: 240px;
+  }
+
+  .lifestyle-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - LIFESTYLE MAGAZINE */
+
+.lifestyle-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.lifestyle-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.lifestyle-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.lifestyle-nav > a:last-child,
+.lifestyle-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.lifestyle-hero {
+  min-height: 530px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(35,30,26,.55), rgba(35,30,26,.05)),
+    url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1800')
+    center / cover;
+}
+
+.lifestyle-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.lifestyle-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.lifestyle-intro {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.lifestyle-intro h2,
+.lifestyle-collection h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.lifestyle-intro > p:last-child {
+  color: #898078;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.lifestyle-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.lifestyle-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.lifestyle-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.lifestyle-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.lifestyle-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.lifestyle-filters button.active,
+.lifestyle-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.lifestyle-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.lifestyle-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.lifestyle-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.lifestyle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.lifestyle-card:hover .lifestyle-image img {
+  transform: scale(1.05);
+}
+
+.lifestyle-image span {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.lifestyle-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.lifestyle-card > p:not(.lifestyle-label) {
+  font-size: 12px;
+  color: #898078;
+  line-height: 1.8;
+}
+
+.lifestyle-card > button,
+.lifestyle-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.lifestyle-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.lifestyle-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.lifestyle-footer p,
+.lifestyle-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.lifestyle-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.lifestyle-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.lifestyle-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.lifestyle-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.lifestyle-article > div > p:not(.lifestyle-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.lifestyle-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .lifestyle-nav {
+    padding: 20px;
+  }
+
+  .lifestyle-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .lifestyle-collection {
+    padding: 55px 20px;
+  }
+
+  .lifestyle-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .lifestyle-image {
+    height: 240px;
+  }
+
+  .lifestyle-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - FOOD MAGAZINE */
+
+.food-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.food-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.food-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.food-nav > a:last-child,
+.food-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.food-hero {
+  min-height: 530px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(30,25,22,.55), rgba(30,25,22,.05)),
+    url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1800')
+    center / cover;
+}
+
+.food-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 78px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.food-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.food-intro {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.food-intro h2,
+.food-collection h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.food-intro > p:last-child {
+  color: #898078;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.food-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.food-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.food-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.food-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.food-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.food-filters button.active,
+.food-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.food-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.food-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.food-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.food-card:hover .food-image img {
+  transform: scale(1.05);
+}
+
+.food-image span {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.food-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.food-card > p:not(.food-label) {
+  font-size: 12px;
+  color: #898078;
+  line-height: 1.8;
+}
+
+.food-card > button,
+.food-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.food-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.food-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.food-footer p,
+.food-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.food-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.food-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.food-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.food-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.food-article > div > p:not(.food-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.food-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .food-nav {
+    padding: 20px;
+  }
+
+  .food-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .food-collection {
+    padding: 55px 20px;
+  }
+
+  .food-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .food-image {
+    height: 240px;
+  }
+
+  .food-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - TRAVEL MAGAZINE */
+
+.travel-page {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.travel-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.travel-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.travel-nav > a:last-child,
+.travel-nav button {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #302b26;
+}
+
+.travel-hero {
+  min-height: 540px;
+  padding: 80px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(30,25,22,.5), rgba(30,25,22,.05)),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800')
+    center / cover;
+}
+
+.travel-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 78px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.travel-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #a58770;
+  font-weight: 700;
+}
+
+.travel-intro {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.travel-intro h2,
+.travel-collection h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.travel-intro > p:last-child {
+  color: #898078;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.travel-collection {
+  padding: 75px 7%;
+  background: #fffefa;
+}
+
+.travel-search {
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.travel-search input {
+  width: 100%;
+  padding: 17px 24px;
+  border: 1px solid #e5ddd3;
+  border-radius: 30px;
+  background: #faf8f4;
+  outline: none;
+  font-size: 13px;
+}
+
+.travel-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 45px;
+}
+
+.travel-filters button {
+  border: 1px solid #ded5ca;
+  border-radius: 30px;
+  background: transparent;
+  padding: 12px 20px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.travel-filters button.active,
+.travel-filters button:hover {
+  background: #302b26;
+  color: white;
+}
+
+.travel-grid {
+  columns: 3 240px;
+  column-gap: 25px;
+}
+
+.travel-card {
+  break-inside: avoid;
+  margin-bottom: 38px;
+  cursor: pointer;
+}
+
+.travel-image {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.travel-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.travel-card:hover .travel-image img {
+  transform: scale(1.05);
+}
+
+.travel-image span {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: white;
+  padding: 12px 17px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.travel-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.travel-card > p:not(.travel-label) {
+  font-size: 12px;
+  color: #898078;
+  line-height: 1.8;
+}
+
+.travel-card > button,
+.travel-article button {
+  border: none;
+  border-bottom: 1px solid #806b5e;
+  background: transparent;
+  color: #806b5e;
+  padding: 12px 0;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.travel-empty {
+  text-align: center;
+  padding: 50px;
+  color: #898078;
+}
+
+.travel-footer {
+  padding: 45px 7%;
+  background: #302b26;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.travel-footer p,
+.travel-footer > a:last-child {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.travel-article {
+  max-width: 1000px;
+  margin: 65px auto;
+  padding: 0 25px;
+}
+
+.travel-article > img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+
+.travel-article > div {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.travel-article h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.travel-article > div > p:not(.travel-label) {
+  color: #898078;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.travel-line {
+  height: 1px;
+  background: #ded5ca;
+  margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+  .travel-nav {
+    padding: 20px;
+  }
+
+  .travel-hero {
+    min-height: 440px;
+    padding: 45px 25px;
+  }
+
+  .travel-collection {
+    padding: 55px 20px;
+  }
+
+  .travel-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .travel-image {
+    height: 240px;
+  }
+
+  .travel-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* HOUSE OF R - LUXURY EDITORIAL ARTICLE */
+
+.editorial-article {
+  background: #faf8f4;
+  color: #302b26;
+  min-height: 100vh;
+}
+
+.editorial-nav {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+  gap: 15px;
+}
+
+.editorial-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.editorial-nav button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  color: #806b5e;
+}
+
+.editorial-nav > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.editorial-heading {
+  max-width: 900px;
+  margin: auto;
+  padding: 100px 25px 55px;
+  text-align: center;
+}
+
+.editorial-category {
+  color: #a58770;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.editorial-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.editorial-description {
+  color: #898078;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.editorial-meta {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 30px;
+  color: #806b5e;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.editorial-cover {
+  max-width: 1250px;
+  margin: auto;
+  padding: 0 35px;
+}
+
+.editorial-cover img {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  object-fit: cover;
+}
+
+.editorial-body {
+  max-width: 720px;
+  margin: 75px auto;
+  padding: 0 25px;
+}
+
+.editorial-body p {
+  color: #635b53;
+  font-size: 15px;
+  line-height: 2.1;
+  margin: 25px 0;
+}
+
+.editorial-body .editorial-opening {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  line-height: 1.5;
+  color: #302b26;
+}
+
+.editorial-quote {
+  border-left: 2px solid #b58c75;
+  padding: 20px 30px;
+  margin: 45px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  line-height: 1.5;
+  font-style: italic;
+  color: #806b5e;
+}
+
+.editorial-end {
+  border-top: 1px solid #ded5ca;
+  padding-top: 30px;
+  margin-top: 50px;
+  color: #a58770;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.editorial-back {
+  margin-top: 40px;
+  border: 1px solid #806b5e;
+  background: transparent;
+  padding: 16px 24px;
+  color: #806b5e;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.editorial-back:hover {
+  background: #302b26;
+  color: white;
+}
+
+.editorial-footer {
+  background: #302b26;
+  color: white;
+  padding: 45px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.editorial-footer p,
+.editorial-footer span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #d1c5b9;
+}
+
+@media (max-width: 600px) {
+  .editorial-nav {
+    padding: 20px;
+  }
+
+  .editorial-nav > span {
+    display: none;
+  }
+
+  .editorial-heading {
+    padding: 65px 20px 40px;
+  }
+
+  .editorial-cover {
+    padding: 0 15px;
+  }
+
+  .editorial-body {
+    margin: 45px auto;
+  }
+
+  .editorial-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOMEPAGE LATEST EDIT BUTTON */
+
+.story-card {
+  cursor: pointer;
+}
+
+.story-card .text-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.story-card .text-link:hover {
+  color: #b58c75;
+}
+
+/* HOUSE OF R - BOOKMARK BUTTON */
+
+.bookmark-button {
+  margin-top: 30px;
+  padding: 14px 24px;
+  border: 1px solid #a58770;
+  background: transparent;
+  color: #806b5e;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bookmark-button:hover {
+  background: #302b26;
+  color: white;
+  border-color: #302b26;
+}
+
+.bookmark-button.is-saved {
+  background: #806b5e;
+  color: white;
+  border-color: #806b5e;
+}
+
+/* HOUSE OF R - BOOKMARKS PAGE */
+
+.bookmarks-page {
+  min-height: 100vh;
+  background: #faf8f4;
+  color: #302b26;
+}
+
+.bookmarks-nav {
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffefa;
+  border-bottom: 1px solid #e9e2d9;
+}
+
+.bookmarks-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.bookmarks-nav > a:last-child {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #806b5e;
+}
+
+.bookmarks-hero {
+  text-align: center;
+  padding: 100px 20px 75px;
+}
+
+.bookmarks-hero > p,
+.bookmarks-count {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a58770;
+  font-weight: 600;
+}
+
+.bookmarks-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.bookmarks-hero h1 i {
+  color: #a58770;
+}
+
+.bookmarks-hero span {
+  color: #898078;
+  font-size: 14px;
+}
+
+.bookmarks-content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px 35px 90px;
+}
+
+.bookmarks-count {
+  margin-bottom: 30px;
+}
+
+.bookmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.bookmarks-card {
+  background: #fffefa;
+  padding-bottom: 25px;
+}
+
+.bookmarks-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.bookmarks-card-content {
+  padding: 22px;
+}
+
+.bookmarks-card-content > span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a58770;
+}
+
+.bookmarks-card-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.bookmarks-card-content p {
+  color: #898078;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.bookmarks-card-content button {
+  display: block;
+  margin-top: 20px;
+  border: none;
+  background: transparent;
+  color: #806b5e;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.bookmarks-card-content .remove-bookmark {
+  color: #a36f64;
+}
+
+.bookmarks-empty {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.bookmarks-empty h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.bookmarks-empty p {
+  color: #898078;
+  margin: 20px auto 30px;
+  max-width: 450px;
+  line-height: 1.8;
+}
+
+.bookmarks-footer {
+  background: #302b26;
+  color: white;
+  padding: 45px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.bookmarks-footer p,
+.bookmarks-footer span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #d1c5b9;
+}
+
+@media (max-width: 800px) {
+  .bookmarks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .bookmarks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bookmarks-content {
+    padding: 20px 18px 60px;
+  }
+
+  .bookmarks-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* HOUSE OF R - THE HOUSE LETTER */
+
+.newsletter-section {
+  background: #eee8df;
+  padding: 100px 25px;
+  text-align: center;
+}
+
+.newsletter-content {
+  max-width: 680px;
+  margin: auto;
+}
+
+.newsletter-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 55px);
+  font-weight: 400;
+  color: #302b26;
+  margin: 20px 0;
+}
+
+.newsletter-content h2 i {
+  color: #a58770;
+}
+
+.newsletter-description {
+  color: #776d63;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 500px;
+  margin: 0 auto 35px;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 440px;
+  margin: auto;
+}
+
+.newsletter-form input {
+  width: 100%;
+  padding: 16px 18px;
+  background: #fffefa;
+  border: 1px solid #ded5ca;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+}
+
+.newsletter-form input:focus {
+  border-color: #a58770;
+}
+
+.newsletter-form button {
+  padding: 17px;
+  border: none;
+  background: #302b26;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.newsletter-form button:hover {
+  background: #806b5e;
+}
+
+.newsletter-message {
+  margin-top: 22px;
+  color: #665344;
+  font-size: 13px;
+}
+
+.newsletter-note {
+  display: block;
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #8c8075;
+}
+
+@media (max-width: 600px) {
+  .newsletter-section {
+    padding: 70px 20px;
+  }
+}
+
+/* HOUSE OF R - CREATOR SECTION */
+
+.creator-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+  padding: 100px 10%;
+  background: #faf8f4;
+}
+
+.creator-image {
+  height: 570px;
+  overflow: hidden;
+}
+
+.creator-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.creator-content {
+  max-width: 540px;
+}
+
+.creator-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 4vw, 53px);
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 22px 0;
+  color: #302b26;
+}
+
+.creator-content h2 i {
+  color: #a58770;
+}
+
+.creator-content > p:not(.eyebrow) {
+  color: #776d63;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.creator-content .main-button {
+  display: inline-block;
+  margin-top: 15px;
+}
+
+@media (max-width: 750px) {
+  .creator-section {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 65px 25px;
+  }
+
+  .creator-image {
+    height: 420px;
+  }
+}
+
+/* HOUSE OF R - BRAND COLLABORATION FORM */
+
+.collab-form-section {
+  background: #eee8df;
+  padding: 100px 25px;
+}
+
+.collab-form-heading {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.collab-form-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 400;
+  color: #302b26;
+  margin: 20px 0;
+}
+
+.collab-form-heading h2 i {
+  color: #a58770;
+}
+
+.collab-form-heading > p:last-child {
+  color: #776d63;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.collab-form {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.collab-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.collab-form input,
+.collab-form select,
+.collab-form textarea {
+  width: 100%;
+  padding: 17px;
+  background: #fffefa;
+  border: 1px solid #ded5ca;
+  color: #302b26;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.collab-form input:focus,
+.collab-form select:focus,
+.collab-form textarea:focus {
+  border-color: #a58770;
+}
+
+.collab-form textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.collab-form button {
+  padding: 18px;
+  border: none;
+  background: #302b26;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.collab-form button:hover {
+  background: #806b5e;
+}
+
+.contact-success {
+  color: #665344;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.collab-direct-email {
+  text-align: center;
+  margin-top: 35px;
+  color: #776d63;
+  font-size: 12px;
+}
+
+.collab-direct-email a {
+  color: #806b5e;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .collab-form-section {
+    padding: 70px 20px;
+  }
+
+  .collab-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+.collab-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* HOUSE OF R. - MOBILE HERO IMPROVEMENTS */
+
+@media screen and (max-width: 600px) {
+
+  .hero {
+    min-height: 720px;
+    height: auto;
+    padding: 100px 24px 75px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 46px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 100%;
+    margin-bottom: 30px;
+  }
+
+  .hero .main-button {
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  .hero-number {
+    bottom: 25px;
+  }
+
+}
+
+/* HOUSE OF R. - MOBILE NAVIGATION FIX */
+
+@media screen and (max-width: 600px) {
+
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 16px;
+    gap: 16px;
+  }
+
+  .navbar .logo {
+    font-size: 23px;
+  }
+
+  .nav-instagram {
+    font-size: 9px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 13px 17px;
+    overflow: visible;
+  }
+
+  .nav-links button {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 4px 0;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding: 65px 24px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 48px);
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+}
